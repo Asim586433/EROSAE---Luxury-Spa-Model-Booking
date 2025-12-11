@@ -1,0 +1,2154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EROSAE | Luxury Spa & Model Booking</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #8a6d3b;
+            --primary-dark: #6b4f2a;
+            --secondary: #2c3e50;
+            --light: #f9f5f0;
+            --dark: #1a1a1a;
+            --gold: #d4af37;
+            --success: #27ae60;
+            --danger: #e74c3c;
+            --warning: #f39c12;
+            --info: #3498db;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        .logo i {
+            margin-right: 8px;
+            color: var(--gold);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 30px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--secondary);
+            font-weight: 500;
+            font-size: 16px;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary);
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 10px 22px;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(138, 109, 59, 0.3);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-success {
+            background-color: var(--success);
+            color: white;
+        }
+
+        .btn-danger {
+            background-color: var(--danger);
+            color: white;
+        }
+
+        .btn-warning {
+            background-color: var(--warning);
+            color: white;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1540555700478-4be289fbecef?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 120px 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            font-weight: 300;
+        }
+
+        .hero p {
+            font-size: 20px;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            opacity: 0.9;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 80px 0;
+            background-color: white;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            color: var(--secondary);
+        }
+
+        .section-title h2 {
+            font-size: 36px;
+            margin-bottom: 15px;
+            font-weight: 300;
+        }
+
+        .section-title p {
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: 10px;
+            padding: 40px 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background-color: rgba(138, 109, 59, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            color: var(--primary);
+            font-size: 32px;
+        }
+
+        .feature-card h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: var(--secondary);
+        }
+
+        /* Login/Signup Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background-color: white;
+            border-radius: 12px;
+            width: 100%;
+            max-width: 450px;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            animation: modalSlideIn 0.3s ease-out;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-header {
+            padding: 30px 30px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-title {
+            font-size: 24px;
+            color: var(--secondary);
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #777;
+            transition: color 0.3s;
+        }
+
+        .modal-close:hover {
+            color: var(--danger);
+        }
+
+        .modal-body {
+            padding: 0 30px 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--secondary);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 14px 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(138, 109, 59, 0.1);
+        }
+
+        .form-row {
+            display: flex;
+            gap: 15px;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+        }
+
+        .form-footer {
+            text-align: center;
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .form-footer a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .form-footer a:hover {
+            text-decoration: underline;
+        }
+
+        .role-selector {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .role-option {
+            padding: 15px 10px;
+            border: 2px solid #eee;
+            border-radius: 6px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .role-option:hover {
+            border-color: var(--primary);
+        }
+
+        .role-option.selected {
+            border-color: var(--primary);
+            background-color: rgba(138, 109, 59, 0.05);
+        }
+
+        .role-option i {
+            font-size: 24px;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .password-toggle {
+            position: relative;
+        }
+
+        .password-toggle input {
+            padding-right: 45px;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #777;
+            cursor: pointer;
+        }
+
+        /* Dashboard Styles */
+        .dashboard-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 250px;
+            background-color: var(--secondary);
+            color: white;
+            transition: all 0.3s;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            z-index: 1000;
+        }
+
+        .sidebar-header {
+            padding: 25px 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+        }
+
+        .sidebar-logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .sidebar-logo i {
+            margin-right: 10px;
+            color: var(--gold);
+        }
+
+        .sidebar-user {
+            padding: 25px 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+        }
+
+        .user-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-right: 15px;
+        }
+
+        .user-info h3 {
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+
+        .user-info p {
+            font-size: 12px;
+            opacity: 0.7;
+        }
+
+        .sidebar-menu {
+            padding: 20px 0;
+        }
+
+        .menu-item {
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .menu-item:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        .menu-item.active {
+            background-color: rgba(255, 255, 255, 0.15);
+            color: white;
+            border-left: 4px solid var(--primary);
+        }
+
+        .menu-item i {
+            width: 25px;
+            margin-right: 15px;
+            font-size: 18px;
+        }
+
+        .menu-item span {
+            font-size: 15px;
+        }
+
+        .menu-badge {
+            background-color: var(--primary);
+            color: white;
+            font-size: 12px;
+            padding: 2px 8px;
+            border-radius: 10px;
+            margin-left: auto;
+        }
+
+        .sidebar-footer {
+            padding: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: auto;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            margin-left: 250px;
+            transition: all 0.3s;
+        }
+
+        .topbar {
+            background-color: white;
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .topbar-left h2 {
+            color: var(--secondary);
+            font-weight: 500;
+            font-size: 24px;
+        }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .notification-icon {
+            position: relative;
+            cursor: pointer;
+            font-size: 20px;
+            color: var(--secondary);
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: var(--danger);
+            color: white;
+            font-size: 10px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logout-btn {
+            background-color: #f8f9fa;
+            border: 1px solid #ddd;
+            padding: 8px 15px;
+            border-radius: 6px;
+            color: var(--secondary);
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logout-btn:hover {
+            background-color: #e9ecef;
+        }
+
+        .content-area {
+            padding: 30px;
+            background-color: #f5f7fa;
+            min-height: calc(100vh - 80px);
+        }
+
+        /* Dashboard Cards */
+        .stats-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+
+        .stat-card-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .stat-card-icon.primary {
+            background-color: rgba(138, 109, 59, 0.1);
+            color: var(--primary);
+        }
+
+        .stat-card-icon.success {
+            background-color: rgba(39, 174, 96, 0.1);
+            color: var(--success);
+        }
+
+        .stat-card-icon.warning {
+            background-color: rgba(243, 156, 18, 0.1);
+            color: var(--warning);
+        }
+
+        .stat-card-icon.info {
+            background-color: rgba(52, 152, 219, 0.1);
+            color: var(--info);
+        }
+
+        .stat-card h3 {
+            font-size: 28px;
+            margin-bottom: 5px;
+            color: var(--secondary);
+        }
+
+        .stat-card p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .stat-trend {
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-top: 5px;
+        }
+
+        .trend-up {
+            color: var(--success);
+        }
+
+        .trend-down {
+            color: var(--danger);
+        }
+
+        /* Tables */
+        .dashboard-table {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+        }
+
+        .table-header {
+            padding: 20px 25px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .table-header h3 {
+            color: var(--secondary);
+            font-weight: 500;
+        }
+
+        .table-content {
+            padding: 0;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .data-table th, .data-table td {
+            padding: 15px 25px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        .data-table th {
+            background-color: #f9f9f9;
+            color: var(--secondary);
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .data-table tr:hover {
+            background-color: #f9f9f9;
+        }
+
+        .status-badge {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .status-pending {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+
+        .status-approved {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        .status-rejected {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+
+        .status-completed {
+            background-color: #d1ecf1;
+            color: #0c5460;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--secondary);
+            color: white;
+            padding: 60px 0 30px;
+            margin-top: 80px;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+
+        .footer-column h3 {
+            font-size: 20px;
+            margin-bottom: 25px;
+            color: white;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h3:after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--primary);
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-column ul li a {
+            color: #bbb;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-column ul li a:hover {
+            color: white;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            margin-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #bbb;
+            font-size: 14px;
+        }
+
+        /* Utility Classes */
+        .hidden {
+            display: none;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .mb-4 {
+            margin-bottom: 40px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                padding: 15px 0;
+            }
+            
+            nav ul {
+                margin-top: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 5px 10px;
+            }
+            
+            .auth-buttons {
+                margin-top: 15px;
+            }
+            
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            .hero p {
+                font-size: 18px;
+            }
+            
+            .sidebar {
+                width: 70px;
+            }
+            
+            .sidebar-header span, 
+            .user-info, 
+            .menu-item span,
+            .menu-badge,
+            .sidebar-footer span {
+                display: none;
+            }
+            
+            .sidebar-logo i,
+            .menu-item i {
+                margin-right: 0;
+                width: auto;
+            }
+            
+            .menu-item {
+                justify-content: center;
+                padding: 15px;
+            }
+            
+            .main-content {
+                margin-left: 70px;
+            }
+            
+            .stats-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .topbar {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            
+            .topbar-right {
+                width: 100%;
+                justify-content: space-between;
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Website Homepage -->
+    <div id="website">
+        <!-- Header -->
+        <header>
+            <div class="container header-container">
+                <a href="#" class="logo">
+                    <i class="fas fa-spa"></i> ERO<span>SAE</span>
+                </a>
+                
+                <nav>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#models">Models</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </nav>
+                
+                <div class="auth-buttons">
+                    <button class="btn btn-outline" onclick="openLoginModal()">Sign In</button>
+                    <button class="btn btn-primary" onclick="openSignupModal()">Sign Up</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+            <div class="container">
+                <h1>Premium Spa & Wellness Experience</h1>
+                <p>Book luxury spa services with certified professionals. Experience premium wellness treatments with our secure booking platform and integrated wallet system.</p>
+                <div style="display: flex; gap: 15px; justify-content: center; margin-top: 30px;">
+                    <button class="btn btn-primary" style="padding: 15px 30px; font-size: 18px;" onclick="openSignupModal()">
+                        <i class="fas fa-user-plus"></i> Join Now
+                    </button>
+                    <button class="btn btn-outline" style="padding: 15px 30px; font-size: 18px; color: white; border-color: white;" onclick="openLoginModal()">
+                        <i class="fas fa-sign-in-alt"></i> Member Login
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features" id="features">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Why Choose EROSAE</h2>
+                    <p>Experience the future of luxury wellness services with our advanced platform</p>
+                </div>
+                
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3>Secure Booking</h3>
+                        <p>End-to-end encrypted bookings with secure payment processing and verification protocols.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-wallet"></i>
+                        </div>
+                        <h3>Integrated Wallet</h3>
+                        <p>Manage your funds, referrals, and rewards in our secure digital wallet system.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-user-check"></i>
+                        </div>
+                        <h3>Verified Professionals</h3>
+                        <p>All our wellness professionals are thoroughly vetted and certified for your safety.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to Action -->
+        <section style="background-color: var(--light); padding: 80px 0; text-align: center;">
+            <div class="container">
+                <h2 style="font-size: 32px; margin-bottom: 20px; color: var(--secondary);">Ready to Experience Luxury?</h2>
+                <p style="font-size: 18px; color: #666; max-width: 600px; margin: 0 auto 30px;">
+                    Join thousands of satisfied customers who trust EROSAE for their wellness needs.
+                </p>
+                <button class="btn btn-primary" style="padding: 15px 40px; font-size: 18px;" onclick="openSignupModal()">
+                    <i class="fas fa-rocket"></i> Get Started Free
+                </button>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer id="contact">
+            <div class="container">
+                <div class="footer-container">
+                    <div class="footer-column">
+                        <h3>EROSAE</h3>
+                        <p style="color: #bbb; margin-bottom: 20px;">Luxury Spa & Model Booking Platform. Experience premium wellness services with certified professionals.</p>
+                        <div style="display: flex; gap: 15px;">
+                            <a href="#" style="color: white; font-size: 20px;"><i class="fab fa-facebook"></i></a>
+                            <a href="#" style="color: white; font-size: 20px;"><i class="fab fa-instagram"></i></a>
+                            <a href="#" style="color: white; font-size: 20px;"><i class="fab fa-twitter"></i></a>
+                        </div>
+                    </div>
+                    
+                    <div class="footer-column">
+                        <h3>Quick Links</h3>
+                        <ul>
+                            <li><a href="#home">Home</a></li>
+                            <li><a href="#features">Features</a></li>
+                            <li><a href="#services">Services</a></li>
+                            <li><a href="#models">Models</a></li>
+                            <li><a href="#contact">Contact</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-column">
+                        <h3>Legal</h3>
+                        <ul>
+                            <li><a href="#">Terms & Conditions</a></li>
+                            <li><a href="#">Privacy Policy</a></li>
+                            <li><a href="#">Refund Policy</a></li>
+                            <li><a href="#">Cookie Policy</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-column">
+                        <h3>Contact Us</h3>
+                        <ul>
+                            <li><i class="fas fa-map-marker-alt" style="margin-right: 10px;"></i> Dubai Marina, UAE</li>
+                            <li><i class="fas fa-phone" style="margin-right: 10px;"></i> +971 4 123 4567</li>
+                            <li><i class="fas fa-envelope" style="margin-right: 10px;"></i> support@erosae.com</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="copyright">
+                    <p>&copy; 2023 EROSAE Luxury Spa & Model Booking Platform. All rights reserved.</p>
+                    <p style="margin-top: 10px;">Business License: DED-789432 | VAT: AE123456789</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Sign In to Dashboard</h2>
+                <button class="modal-close" onclick="closeModal('loginModal')">&times;</button>
+            </div>
+            
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Login As</label>
+                    <div class="role-selector">
+                        <div class="role-option selected" onclick="selectLoginRole('admin')">
+                            <i class="fas fa-user-shield"></i>
+                            <div>Admin</div>
+                        </div>
+                        <div class="role-option" onclick="selectLoginRole('model')">
+                            <i class="fas fa-user-tie"></i>
+                            <div>Model</div>
+                        </div>
+                        <div class="role-option" onclick="selectLoginRole('customer')">
+                            <i class="fas fa-user"></i>
+                            <div>Customer</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="login-email">Email Address</label>
+                    <input type="email" id="login-email" class="form-control" placeholder="Enter your email" value="admin@erosae.com">
+                </div>
+                
+                <div class="form-group password-toggle">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" class="form-control" placeholder="Enter your password" value="password123">
+                    <button type="button" class="toggle-password" onclick="togglePassword('login-password')">
+                        <i class="fas fa-eye"></i>
+                    </button>
+                </div>
+                
+                <div class="form-group">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <input type="checkbox" id="remember-me">
+                            <label for="remember-me" style="display: inline; margin-left: 5px;">Remember me</label>
+                        </div>
+                        <a href="#" style="color: var(--primary); text-decoration: none;">Forgot password?</a>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <button class="btn btn-primary" style="width: 100%; padding: 14px;" onclick="login()">
+                        <i class="fas fa-sign-in-alt"></i> Sign In to Dashboard
+                    </button>
+                </div>
+                
+                <div class="form-footer">
+                    <p>Don't have an account? <a href="#" onclick="switchToSignup()">Sign up here</a></p>
+                    <p style="margin-top: 10px; font-size: 12px; color: #999;">Demo: Use pre-filled credentials for testing</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div class="modal" id="signupModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Create Account</h2>
+                <button class="modal-close" onclick="closeModal('signupModal')">&times;</button>
+            </div>
+            
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Register As</label>
+                    <div class="role-selector">
+                        <div class="role-option" onclick="selectSignupRole('customer')">
+                            <i class="fas fa-user"></i>
+                            <div>Customer</div>
+                        </div>
+                        <div class="role-option" onclick="selectSignupRole('model')">
+                            <i class="fas fa-user-tie"></i>
+                            <div>Model</div>
+                            <small style="display: block; margin-top: 5px; color: var(--warning);">Verification Required</small>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="signup-firstname">First Name</label>
+                        <input type="text" id="signup-firstname" class="form-control" placeholder="Enter first name">
+                    </div>
+                    <div class="form-group">
+                        <label for="signup-lastname">Last Name</label>
+                        <input type="text" id="signup-lastname" class="form-control" placeholder="Enter last name">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="signup-email">Email Address</label>
+                    <input type="email" id="signup-email" class="form-control" placeholder="Enter your email">
+                </div>
+                
+                <div class="form-group">
+                    <label for="signup-phone">Phone Number</label>
+                    <input type="tel" id="signup-phone" class="form-control" placeholder="+971 50 123 4567">
+                </div>
+                
+                <div class="form-group password-toggle">
+                    <label for="signup-password">Password</label>
+                    <input type="password" id="signup-password" class="form-control" placeholder="Create a password">
+                    <button type="button" class="toggle-password" onclick="togglePassword('signup-password')">
+                        <i class="fas fa-eye"></i>
+                    </button>
+                </div>
+                
+                <div class="form-group password-toggle">
+                    <label for="signup-confirm-password">Confirm Password</label>
+                    <input type="password" id="signup-confirm-password" class="form-control" placeholder="Confirm your password">
+                    <button type="button" class="toggle-password" onclick="togglePassword('signup-confirm-password')">
+                        <i class="fas fa-eye"></i>
+                    </button>
+                </div>
+                
+                <div class="form-group">
+                    <div class="form-check">
+                        <input type="checkbox" id="agree-terms">
+                        <label for="agree-terms" style="display: inline; margin-left: 5px;">
+                            I agree to the <a href="#" style="color: var(--primary);">Terms & Conditions</a> and <a href="#" style="color: var(--primary);">Privacy Policy</a>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <button class="btn btn-primary" style="width: 100%; padding: 14px;" onclick="signup()">
+                        <i class="fas fa-user-plus"></i> Create Account
+                    </button>
+                </div>
+                
+                <div class="form-footer">
+                    <p>Already have an account? <a href="#" onclick="switchToLogin()">Sign in here</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard (Initially Hidden) -->
+    <div id="dashboard" class="hidden">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <a href="#" class="sidebar-logo" onclick="showDashboardHome()">
+                    <i class="fas fa-spa"></i>
+                    <span>EROSAE</span>
+                </a>
+            </div>
+            
+            <div class="sidebar-user">
+                <div class="user-avatar">
+                    <i class="fas fa-user" id="user-avatar-icon"></i>
+                </div>
+                <div class="user-info">
+                    <h3 id="user-name">Admin User</h3>
+                    <p id="user-role">Administrator</p>
+                </div>
+            </div>
+            
+            <div class="sidebar-menu" id="sidebar-menu">
+                <!-- Menu items will be populated based on user role -->
+            </div>
+            
+            <div class="sidebar-footer">
+                <div class="menu-item" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Topbar -->
+            <div class="topbar">
+                <div class="topbar-left">
+                    <h2 id="dashboard-title">Admin Dashboard</h2>
+                </div>
+                
+                <div class="topbar-right">
+                    <div class="notification-icon" onclick="showNotifications()">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge" id="notification-count">5</span>
+                    </div>
+                    
+                    <div class="logout-btn" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>Logout</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Content Area -->
+            <div class="content-area" id="content-area">
+                <!-- Content will be loaded based on user role and menu selection -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // User data and roles
+        const users = {
+            admin: {
+                name: "Admin User",
+                email: "admin@erosae.com",
+                role: "admin",
+                avatar: "user-shield",
+                dashboardTitle: "Admin Dashboard"
+            },
+            model: {
+                name: "Sophia Rodriguez",
+                email: "sophia@erosae.com",
+                role: "model",
+                avatar: "user-tie",
+                dashboardTitle: "Model Dashboard",
+                modelId: "M-012",
+                rating: 4.7,
+                earnings: 8450
+            },
+            customer: {
+                name: "Alex Johnson",
+                email: "alex@example.com",
+                role: "customer",
+                avatar: "user",
+                dashboardTitle: "My Account",
+                walletBalance: 1250,
+                membership: "Gold"
+            }
+        };
+
+        let currentUser = null;
+        let currentLoginRole = 'admin';
+        let currentSignupRole = 'customer';
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check if user is already logged in (for demo purposes)
+            const savedUser = localStorage.getItem('erosae_user');
+            if (savedUser) {
+                const user = JSON.parse(savedUser);
+                loginAsUser(user);
+            }
+            
+            // Setup smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        e.preventDefault();
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+        
+        // Modal Functions
+        function openLoginModal() {
+            document.getElementById('loginModal').style.display = 'flex';
+        }
+        
+        function openSignupModal() {
+            document.getElementById('signupModal').style.display = 'flex';
+        }
+        
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+        
+        function switchToSignup() {
+            closeModal('loginModal');
+            openSignupModal();
+        }
+        
+        function switchToLogin() {
+            closeModal('signupModal');
+            openLoginModal();
+        }
+        
+        // Role selection for login
+        function selectLoginRole(role) {
+            currentLoginRole = role;
+            document.querySelectorAll('#loginModal .role-option').forEach(option => {
+                option.classList.remove('selected');
+            });
+            event.target.closest('.role-option').classList.add('selected');
+            
+            // Set demo credentials based on role
+            const emailField = document.getElementById('login-email');
+            const passwordField = document.getElementById('login-password');
+            
+            if (role === 'admin') {
+                emailField.value = 'admin@erosae.com';
+                passwordField.value = 'password123';
+            } else if (role === 'model') {
+                emailField.value = 'sophia@erosae.com';
+                passwordField.value = 'password123';
+            } else if (role === 'customer') {
+                emailField.value = 'alex@example.com';
+                passwordField.value = 'password123';
+            }
+        }
+        
+        // Role selection for signup
+        function selectSignupRole(role) {
+            currentSignupRole = role;
+            document.querySelectorAll('#signupModal .role-option').forEach(option => {
+                option.classList.remove('selected');
+            });
+            event.target.closest('.role-option').classList.add('selected');
+        }
+        
+        // Toggle password visibility
+        function togglePassword(inputId) {
+            const input = document.getElementById(inputId);
+            const icon = event.target.querySelector('i') || event.target;
+            
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.className = 'fas fa-eye-slash';
+            } else {
+                input.type = 'password';
+                icon.className = 'fas fa-eye';
+            }
+        }
+        
+        // Login function
+        function login() {
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+            
+            // Simple validation
+            if (!email || !password) {
+                alert('Please enter both email and password.');
+                return;
+            }
+            
+            // For demo, accept any password and use selected role
+            const user = users[currentLoginRole];
+            user.email = email; // Use the entered email
+            
+            // Save to localStorage
+            localStorage.setItem('erosae_user', JSON.stringify(user));
+            
+            // Close modal and login the user
+            closeModal('loginModal');
+            loginAsUser(user);
+        }
+        
+        // Signup function
+        function signup() {
+            const firstName = document.getElementById('signup-firstname').value;
+            const lastName = document.getElementById('signup-lastname').value;
+            const email = document.getElementById('signup-email').value;
+            const phone = document.getElementById('signup-phone').value;
+            const password = document.getElementById('signup-password').value;
+            const confirmPassword = document.getElementById('signup-confirm-password').value;
+            const agreeTerms = document.getElementById('agree-terms').checked;
+            
+            // Validation
+            if (!firstName || !lastName || !email || !phone || !password || !confirmPassword) {
+                alert('Please fill in all fields.');
+                return;
+            }
+            
+            if (password !== confirmPassword) {
+                alert('Passwords do not match.');
+                return;
+            }
+            
+            if (!agreeTerms) {
+                alert('You must agree to the Terms & Conditions.');
+                return;
+            }
+            
+            // Create new user based on selected role
+            let newUser;
+            if (currentSignupRole === 'model') {
+                newUser = {
+                    name: `${firstName} ${lastName}`,
+                    email: email,
+                    role: 'model',
+                    avatar: 'user-tie',
+                    dashboardTitle: 'Model Dashboard',
+                    modelId: 'M-' + Math.floor(100 + Math.random() * 900),
+                    rating: 0,
+                    earnings: 0
+                };
+                
+                alert('Model account created successfully! Your account will be verified within 24 hours.');
+            } else {
+                newUser = {
+                    name: `${firstName} ${lastName}`,
+                    email: email,
+                    role: 'customer',
+                    avatar: 'user',
+                    dashboardTitle: 'My Account',
+                    walletBalance: 100, // Bonus for new signups
+                    membership: 'Basic'
+                };
+                
+                alert('Account created successfully! Welcome to EROSAE. You have received 100 AED bonus in your wallet.');
+            }
+            
+            // Save to localStorage
+            localStorage.setItem('erosae_user', JSON.stringify(newUser));
+            
+            // Close modal and login the user
+            closeModal('signupModal');
+            loginAsUser(newUser);
+        }
+        
+        // Login as specific user
+        function loginAsUser(user) {
+            currentUser = user;
+            
+            // Hide website, show dashboard
+            document.getElementById('website').classList.add('hidden');
+            document.getElementById('dashboard').classList.remove('hidden');
+            
+            // Update user info
+            document.getElementById('user-name').textContent = user.name;
+            document.getElementById('user-role').textContent = 
+                user.role === 'admin' ? 'Administrator' : 
+                user.role === 'model' ? 'Certified Model' : 'VIP Customer';
+            document.getElementById('user-avatar-icon').className = `fas fa-${user.avatar}`;
+            document.getElementById('dashboard-title').textContent = user.dashboardTitle;
+            
+            // Load appropriate sidebar menu
+            loadSidebarMenu(user.role);
+            
+            // Load dashboard content
+            loadDashboardContent(user.role);
+        }
+        
+        // Load sidebar menu based on role
+        function loadSidebarMenu(role) {
+            const menuContainer = document.getElementById('sidebar-menu');
+            menuContainer.innerHTML = '';
+            
+            const menuItems = getMenuItemsForRole(role);
+            
+            menuItems.forEach((item, index) => {
+                const menuItem = document.createElement('a');
+                menuItem.className = `menu-item ${index === 0 ? 'active' : ''}`;
+                menuItem.href = '#';
+                menuItem.onclick = () => loadContent(item.id);
+                
+                menuItem.innerHTML = `
+                    <i class="fas fa-${item.icon}"></i>
+                    <span>${item.label}</span>
+                    ${item.badge ? `<span class="menu-badge">${item.badge}</span>` : ''}
+                `;
+                
+                menuContainer.appendChild(menuItem);
+            });
+        }
+        
+        // Get menu items for each role
+        function getMenuItemsForRole(role) {
+            if (role === 'admin') {
+                return [
+                    { id: 'admin-dashboard', icon: 'tachometer-alt', label: 'Dashboard' },
+                    { id: 'admin-bookings', icon: 'calendar-check', label: 'Bookings', badge: '12' },
+                    { id: 'admin-models', icon: 'users', label: 'Models' },
+                    { id: 'admin-wallets', icon: 'wallet', label: 'Wallets' },
+                    { id: 'admin-withdrawals', icon: 'money-check-alt', label: 'Withdrawals', badge: '5' },
+                    { id: 'admin-disputes', icon: 'gavel', label: 'Disputes', badge: '3' },
+                    { id: 'admin-finance', icon: 'chart-line', label: 'Financial Reports' },
+                    { id: 'admin-settings', icon: 'cog', label: 'Settings' }
+                ];
+            } else if (role === 'model') {
+                return [
+                    { id: 'model-dashboard', icon: 'tachometer-alt', label: 'Dashboard' },
+                    { id: 'model-bookings', icon: 'calendar-check', label: 'My Bookings', badge: '8' },
+                    { id: 'model-earnings', icon: 'money-bill-wave', label: 'Earnings' },
+                    { id: 'model-wallet', icon: 'wallet', label: 'Wallet' },
+                    { id: 'model-schedule', icon: 'calendar-alt', label: 'Schedule' },
+                    { id: 'model-profile', icon: 'user-circle', label: 'Profile' },
+                    { id: 'model-reviews', icon: 'star', label: 'Reviews' }
+                ];
+            } else if (role === 'customer') {
+                return [
+                    { id: 'customer-dashboard', icon: 'tachometer-alt', label: 'Dashboard' },
+                    { id: 'customer-bookings', icon: 'calendar-check', label: 'My Bookings' },
+                    { id: 'customer-wallet', icon: 'wallet', label: 'Wallet' },
+                    { id: 'customer-referrals', icon: 'user-friends', label: 'Referrals' },
+                    { id: 'customer-vip', icon: 'crown', label: 'VIP Program' },
+                    { id: 'customer-profile', icon: 'user-circle', label: 'Profile' },
+                    { id: 'customer-support', icon: 'headset', label: 'Support' }
+                ];
+            }
+            
+            return [];
+        }
+        
+        // Load dashboard content
+        function loadDashboardContent(role) {
+            if (role === 'admin') {
+                loadAdminDashboard();
+            } else if (role === 'model') {
+                loadModelDashboard();
+            } else if (role === 'customer') {
+                loadCustomerDashboard();
+            }
+        }
+        
+        // Load specific content based on menu selection
+        function loadContent(contentId) {
+            // Update active menu item
+            document.querySelectorAll('.menu-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            event.target.closest('.menu-item').classList.add('active');
+            
+            // Load content based on ID
+            if (contentId.startsWith('admin-')) {
+                loadAdminContent(contentId);
+            } else if (contentId.startsWith('model-')) {
+                loadModelContent(contentId);
+            } else if (contentId.startsWith('customer-')) {
+                loadCustomerContent(contentId);
+            }
+        }
+        
+        // Show dashboard home
+        function showDashboardHome() {
+            if (currentUser) {
+                loadDashboardContent(currentUser.role);
+            }
+        }
+        
+        // Admin Dashboard
+        function loadAdminDashboard() {
+            const content = `
+                <div class="stats-cards">
+                    <div class="stat-card">
+                        <div class="stat-card-header">
+                            <div>
+                                <h3>142</h3>
+                                <p>Today's Bookings</p>
+                            </div>
+                            <div class="stat-card-icon primary">
+                                <i class="fas fa-calendar-check"></i>
+                            </div>
+                        </div>
+                        <div class="stat-trend trend-up">
+                            <i class="fas fa-arrow-up"></i> 12% from yesterday
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-card-header">
+                            <div>
+                                <h3>24,580</h3>
+                                <p>Total Revenue (AED)</p>
+                            </div>
+                            <div class="stat-card-icon success">
+                                <i class="fas fa-money-bill-wave"></i>
+                            </div>
+                        </div>
+                        <div class="stat-trend trend-up">
+                            <i class="fas fa-arrow-up"></i> 18% from last month
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-card-header">
+                            <div>
+                                <h3>38</h3>
+                                <p>Active Models</p>
+                            </div>
+                            <div class="stat-card-icon warning">
+                                <i class="fas fa-users"></i>
+                            </div>
+                        </div>
+                        <div class="stat-trend trend-up">
+                            <i class="fas fa-arrow-up"></i> 3 new this week
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-card-header">
+                            <div>
+                                <h3>12</h3>
+                                <p>Pending Withdrawals</p>
+                            </div>
+                            <div class="stat-card-icon info">
+                                <i class="fas fa-money-check-alt"></i>
+                            </div>
+                        </div>
+                        <div class="stat-trend trend-down">
+                            <i class="fas fa-arrow-down"></i> 2 approved today
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="dashboard-table">
+                    <div class="table-header">
+                        <h3>Recent Bookings</h3>
+                        <a href="#" class="btn btn-outline" style="padding: 8px 15px; font-size: 14px;">View All</a>
+                    </div>
+                    <div class="table-content">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Booking ID</th>
+                                    <th>Customer</th>
+                                    <th>Service</th>
+                                    <th>Model</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>#EROS-2023-0871</td>
+                                    <td>Alex Johnson</td>
+                                    <td>Swedish Massage</td>
+                                    <td>Sophia</td>
+                                    <td>250 AED</td>
+                                    <td><span class="status-badge status-approved">Confirmed</span></td>
+                                    <td>
+                                        <button class="btn btn-outline" style="padding: 5px 10px; font-size: 12px;">View</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>#EROS-2023-0870</td>
+                                    <td>Maria Garcia</td>
+                                    <td>Deep Tissue</td>
+                                    <td>Isabella</td>
+                                    <td>350 AED</td>
+                                    <td><span class="status-badge status-pending">Pending</span></td>
+                                    <td>
+                                        <button class="btn btn-outline" style="padding: 5px 10px; font-size: 12px;">View</button>
+                                        <button class="btn btn-success" style="padding: 5px 10px; font-size: 12px;">Confirm</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>#EROS-2023-0869</td>
+                                    <td>James Wilson</td>
+                                    <td>Aromatherapy</td>
+                                    <td>Mia</td>
+                                    <td>300 AED</td>
+                                    <td><span class="status-badge status-completed">Completed</span></td>
+                                    <td>
+                                        <button class="btn btn-outline" style="padding: 5px 10px; font-size: 12px;">View</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 30px;">
+                    <div style="background: white; border-radius: 10px; padding: 25px; box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);">
+                        <h3 style="margin-bottom: 20px; color: var(--secondary);">Quick Actions</h3>
+                        <div style="display: flex; flex-direction: column; gap: 10px;">
+                            <button class="btn btn-primary" onclick="adminAction('addModel')">
+                                <i class="fas fa-user-plus"></i> Add New Model
+                            </button>
+                            <button class="btn btn-warning" onclick="adminAction('processRefund')">
+                                <i class="fas fa-undo-alt"></i> Process Refund
+                            </button>
+                            <button class="btn btn-danger" onclick="adminAction('freezeAccount')">
+                                <i class="fas fa-user-slash"></i> Freeze Account
+                            </button>
+                            <button class="btn btn-success" onclick="adminAction('approveWithdrawal')">
+                                <i class="fas fa-check-circle"></i> Approve Withdrawal
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div style="background: white; border-radius: 10px; padding: 25px; box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);">
+                        <h3 style="margin-bottom: 20px; color: var(--secondary);">Recent Activity</h3>
+                        <div style="font-size: 14px;">
+                            <div style="padding: 10px 0; border-bottom: 1px solid #eee;">
+                                <strong>New Booking:</strong> Customer #C-2284 booked Swedish Massage
+                            </div>
+                            <div style="padding: 10px 0; border-bottom: 1px solid #eee;">
+                                <strong>Withdrawal Request:</strong> Model #M-012 requested 2,150 AED
+                            </div>
+                            <div style="padding: 10px 0; border-bottom: 1px solid #eee;">
+                                <strong>Model Application:</strong> New model application received
+                            </div>
+                            <div style="padding: 10px 0;">
+                                <strong>Payment Processed:</strong> 5,800 AED processed successfully
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('content-area').innerHTML = content;
+        }
+        
+        // Model Dashboard
+        function loadModelDashboard() {
+            const content = `
+                <div style="background: linear-gradient(to right, var(--primary), var(--secondary)); color: white; padding: 30px; border-radius: 10px; margin-bottom: 30px; display: flex; align-items: center;">
+                    <div style="width: 100px; height: 100px; border-radius: 50%; border: 4px solid rgba(255, 255, 255, 0.3); margin-right: 25px; background-color: rgba(255, 255, 255, 0.2); display: flex; align-items: center; justify-content: center; font-size: 40px;">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <div>
+                        <h2 style="font-size: 28px; margin-bottom: 5px; font-weight: 400;">${currentUser.name}</h2>
+                        <p style="opacity: 0.9; margin-bottom: 10px;">Model ID: ${currentUser.modelId} • Certified Professional</p>
+                        <div style="color: var(--gold);">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            4.7 (128 reviews)
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="stats-cards">
+                    <div class="stat-card">
+                        <div class="stat-card-header">
+                            <div>
+                                <h3>8</h3>
+                                <p>Today's Bookings</p>
+                            </div>
+                            <div class="stat-card-icon primary">
+                                <i class="fas fa-calendar-check"></i>
+                            </div>
+                        </div>
+                        <div class="stat-trend trend-up">
+                            <i class="fas fa-arrow-up"></i> 2 more than yesterday
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-card-header">
+                            <div>
+                                <h3>${currentUser.earnings.toLocaleString()}</h3>
+                                <p>Total Earnings (AED)</p>
+                            </div>
+                            <div class="stat-card-icon success">
+                                <i class="fas fa-money-bill-wave"></i>
+                            </div>
+                        </div>
+                        <div class="stat-trend trend-up">
+                            <i class="fas fa-arrow-up"></i> 15% from last month
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-card-header">
+                            <div>
+                                <h3>2,150</h3>
+                                <p>Wallet Balance (AED)</p>
+                            </div>
+                            <div class="stat-card-icon warning">
+                                <i class="fas fa-wallet"></i>
+                            </div>
+                        </div>
+                        <div class="stat-trend">
+                            <i class="fas fa-arrow-right"></i> Available for withdrawal
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-card-header">
+                            <div>
+                                <h3>4.7</h3>
+                                <p>Customer Rating</p>
+                            </div>
+                            <div class="stat-card-icon info">
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                        <div class="stat-trend trend-up">
+                            <i class="fas fa-arrow-up"></i> +0.2 this month
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="dashboard-table">
+                    <div class="table-header">
+                        <h3>Upcoming Bookings</h3>
+                        <a href="#" class="btn btn-outline" style="padding: 8px 15px; font-size: 14px;">View Calendar</a>
+                    </div>
+                    <div class="table-content">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Time</th>
+                                    <th>Customer</th>
+                                    <th>Service</th>
+                                    <th>Location</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Today, 2:30 PM</td>
+                                    <td>Alex Johnson</td>
+                                    <td>Swedish Massage</td>
+                                    <td>In-Shop</td>
+                                    <td>250 AED</td>
+                                    <td><span class="status-badge status-approved">Confirmed</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Today, 4:00 PM</td>
+                                    <td>Maria Garcia</td>
+                                    <td>Deep Tissue</td>
+                                    <td>Home Service</td>
+                                    <td>350 AED</td>
+                                    <td><span class="status-badge status-pending">Pending</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Today, 7:00 PM</td>
+                                    <td>James Wilson</td>
+                                    <td>Aromatherapy</td>
+                                    <td>In-Shop</td>
+                                    <td>300 AED</td>
+                                    <td><span class="status-badge status-approved">Confirmed</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('content-area').innerHTML = content;
+        }
+        
+        // Customer Dashboard
+        function loadCustomerDashboard() {
+            const content = `
+                <div style="background: linear-gradient(to right, var(--secondary), #34495e); color: white; padding: 30px; border-radius: 10px; margin-bottom: 30px;">
+                    <h2 style="font-size: 28px; margin-bottom: 10px; font-weight: 400;">Welcome back, ${currentUser.name}!</h2>
+                    <p style="opacity: 0.9; margin-bottom: 20px;">${currentUser.membership} Member • 15% discount on all services</p>
+                    <div style="font-size: 42px; font-weight: 300; margin-bottom: 20px;">${currentUser.walletBalance.toLocaleString()} AED</div>
+                    <div style="display: flex; gap: 15px;">
+                        <button class="btn btn-primary" onclick="customerAction('addFunds')">
+                            <i class="fas fa-plus-circle"></i> Add Funds
+                        </button>
+                        <button class="btn btn-outline" style="color: white; border-color: white;" onclick="customerAction('withdrawFunds')">
+                            <i class="fas fa-money-check-alt"></i> Withdraw
+                        </button>
+                        <button class="btn btn-outline" style="color: white; border-color: white;" onclick="customerAction('referFriends')">
+                            <i class="fas fa-user-friends"></i> Refer Friends
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="stats-cards">
+                    <div class="stat-card">
+                        <div class="stat-card-header">
+                            <div>
+                                <h3>5</h3>
+                                <p>Upcoming Bookings</p>
+                            </div>
+                            <div class="stat-card-icon primary">
+                                <i class="fas fa-calendar-check"></i>
+                            </div>
+                        </div>
+                        <div class="stat-trend">
+                            Next: Today, 2:30 PM
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-card-header">
+                            <div>
+                                <h3>24</h3>
+                                <p>Total Bookings</p>
+                            </div>
+                            <div class="stat-card-icon success">
+                                <i class="fas fa-history"></i>
+                            </div>
+                        </div>
+                        <div class="stat-trend trend-up">
+                            <i class="fas fa-arrow-up"></i> 8 this month
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-card-header">
+                            <div>
+                                <h3>650</h3>
+                                <p>Referral Earnings (AED)</p>
+                            </div>
+                            <div class="stat-card-icon warning">
+                                <i class="fas fa-user-friends"></i>
+                            </div>
+                        </div>
+                        <div class="stat-trend trend-up">
+                            <i class="fas fa-arrow-up"></i> From 8 friends
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-card-header">
+                            <div>
+                                <h3>47%</h3>
+                                <p>VIP Progress</p>
+                            </div>
+                            <div class="stat-card-icon info">
+                                <i class="fas fa-crown"></i>
+                            </div>
+                        </div>
+                        <div class="stat-trend">
+                            2,350 / 5,000 AED to Platinum
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="dashboard-table">
+                    <div class="table-header">
+                        <h3>Recent Bookings</h3>
+                        <a href="#" class="btn btn-outline" style="padding: 8px 15px; font-size: 14px;">View All</a>
+                    </div>
+                    <div class="table-content">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Service</th>
+                                    <th>Model</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Today, 2:30 PM</td>
+                                    <td>Swedish Massage</td>
+                                    <td>Sophia</td>
+                                    <td>250 AED</td>
+                                    <td><span class="status-badge status-approved">Upcoming</span></td>
+                                    <td>
+                                        <button class="btn btn-outline" style="padding: 5px 10px; font-size: 12px;">View</button>
+                                        <button class="btn btn-danger" style="padding: 5px 10px; font-size: 12px;">Cancel</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Oct 15, 2023</td>
+                                    <td>Aromatherapy</td>
+                                    <td>Mia</td>
+                                    <td>300 AED</td>
+                                    <td><span class="status-badge status-completed">Completed</span></td>
+                                    <td>
+                                        <button class="btn btn-outline" style="padding: 5px 10px; font-size: 12px;">View</button>
+                                        <button class="btn btn-warning" style="padding: 5px 10px; font-size: 12px;">Review</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Oct 10, 2023</td>
+                                    <td>Deep Tissue</td>
+                                    <td>Isabella</td>
+                                    <td>350 AED</td>
+                                    <td><span class="status-badge status-completed">Completed</span></td>
+                                    <td>
+                                        <button class="btn btn-outline" style="padding: 5px 10px; font-size: 12px;">View</button>
+                                        <button class="btn btn-warning" style="padding: 5px 10px; font-size: 12px;">Review</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('content-area').innerHTML = content;
+        }
+        
+        // Admin content loader
+        function loadAdminContent(contentId) {
+            let content = '';
+            
+            switch(contentId) {
+                case 'admin-dashboard':
+                    loadAdminDashboard();
+                    return;
+                default:
+                    content = `<h2 style="margin-bottom: 20px;">${contentId.replace('admin-', '').toUpperCase()} Management</h2>
+                               <p style="color: #666; margin-bottom: 30px;">Manage ${contentId.replace('admin-', '')} and view detailed reports.</p>
+                               <div style="background: white; padding: 30px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);">
+                                   <p>Advanced management interface for ${contentId.replace('admin-', '')}.</p>
+                               </div>`;
+            }
+            
+            document.getElementById('content-area').innerHTML = content;
+        }
+        
+        // Model content loader
+        function loadModelContent(contentId) {
+            let content = '';
+            
+            switch(contentId) {
+                case 'model-dashboard':
+                    loadModelDashboard();
+                    return;
+                default:
+                    content = `<h2 style="margin-bottom: 20px;">${contentId.replace('model-', '').toUpperCase()}</h2>
+                               <div style="background: white; padding: 30px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);">
+                                   <p>Model ${contentId.replace('model-', '')} management interface.</p>
+                               </div>`;
+            }
+            
+            document.getElementById('content-area').innerHTML = content;
+        }
+        
+        // Customer content loader
+        function loadCustomerContent(contentId) {
+            let content = '';
+            
+            switch(contentId) {
+                case 'customer-dashboard':
+                    loadCustomerDashboard();
+                    return;
+                default:
+                    content = `<h2 style="margin-bottom: 20px;">${contentId.replace('customer-', '').toUpperCase()}</h2>
+                               <div style="background: white; padding: 30px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);">
+                                   <p>Customer ${contentId.replace('customer-', '')} interface.</p>
+                               </div>`;
+            }
+            
+            document.getElementById('content-area').innerHTML = content;
+        }
+        
+        // Action functions
+        function adminAction(action) {
+            switch(action) {
+                case 'addModel':
+                    alert('Redirecting to add new model form...');
+                    break;
+                case 'processRefund':
+                    alert('Opening refund processing interface...');
+                    break;
+                case 'freezeAccount':
+                    alert('Opening account freeze interface...');
+                    break;
+                case 'approveWithdrawal':
+                    alert('Opening withdrawal approval interface...');
+                    break;
+            }
+        }
+        
+        function customerAction(action) {
+            switch(action) {
+                case 'addFunds':
+                    alert('Redirecting to add funds page...');
+                    break;
+                case 'withdrawFunds':
+                    alert('Opening withdrawal interface. Minimum withdrawal: 200 AED');
+                    break;
+                case 'referFriends':
+                    alert('Your referral code: EROS-FRIEND-8X2P\nShare with friends to earn 100 AED each!');
+                    break;
+            }
+        }
+        
+        function showNotifications() {
+            alert('You have 5 new notifications:\n1. Booking confirmed\n2. New message from Sophia\n3. Wallet top-up successful\n4. Referral bonus received\n5. VIP progress updated');
+        }
+        
+        // Logout function
+        function logout() {
+            localStorage.removeItem('erosae_user');
+            currentUser = null;
+            
+            document.getElementById('dashboard').classList.add('hidden');
+            document.getElementById('website').classList.remove('hidden');
+            
+            // Reset login form
+            selectLoginRole('admin');
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = 'none';
+            }
+        };
+    </script>
+</body>
+</html>
